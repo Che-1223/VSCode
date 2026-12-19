@@ -20,10 +20,11 @@ int ReadStuInfoFromStdin(student **stu){
     }
 
     p=(student *)malloc(n*sizeof(student));
+    if(p==NULL)return 0;//内存分配失败 直接返回
 
     for(int i=0;i<n;i++){
         if(scanf("%d %49s %f %f %f",
-                &p[i].id,&p[i].name,
+                &p[i].id,p[i].name,
                 &p[i].chinese,&p[i].math,&p[i].english)!=5){
             free(p);//读取失败释放内存
             return 0;
@@ -44,6 +45,14 @@ int NoPass(student stu[], int n, student **noPassStudent, int *m){
     int count =0;
     student *p;
 
+    if (noPassStudent != NULL) *noPassStudent = NULL;
+    if (m != NULL) *m = 0;
+
+    if (stu == NULL || n <= 0 || noPassStudent == NULL || m == NULL){
+        return 0;
+    }
+    //再次检查
+
     for(int i=0;i<n;i++){
         if(stu[i].sum/3.0<60.0){
             count++;
@@ -51,6 +60,8 @@ int NoPass(student stu[], int n, student **noPassStudent, int *m){
     }
 
     if(count==0){
+        *noPassStudent = NULL;
+        *m = 0;
         return 0;
     }
 
@@ -76,6 +87,14 @@ int Pass(student stu[], int n, student **PassStudent, int *m){
     int count =0;
     student *p;
 
+    if (m != NULL) *m = 0;//与main对应
+
+    if (stu == NULL || n <= 0 || PassStudent == NULL || m == NULL){
+        if (PassStudent != NULL) *PassStudent = NULL;
+        return 0;
+    }
+    //再次检查
+
     for(int i=0;i<n;i++){
         if(stu[i].sum/3.0>=60.0){
             count++;
@@ -83,6 +102,7 @@ int Pass(student stu[], int n, student **PassStudent, int *m){
     }
 
     if(count==0){
+        *m = 0;
         return 0;
     }
 
@@ -147,6 +167,8 @@ int SearchStudent(student stu[], int n, int id, int *rank, student *rstu){
 
 /* 打印学生信息 */
 int PrintStudents(student stu[], int n) {
+    if (stu == NULL || n <= 0) return 0;//再次检查
+
     for (int i = 0; i < n; i++) {
         printf("%d %s %.1f %.1f %.1f 总分=%.1f\n",
                stu[i].id, stu[i].name,
