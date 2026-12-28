@@ -2,8 +2,8 @@
 
 int main()
 {
-    //freopen("scpi.in","r",stdin);
-    //freopen("scpi.out","w",stdout);
+    freopen("scpi.in","r",stdin);
+    freopen("scpi.out","w",stdout);
 
     int x;
     scanf("%d",&x);
