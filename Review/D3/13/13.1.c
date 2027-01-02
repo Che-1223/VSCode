@@ -2,8 +2,15 @@
 #include <string.h>
 
 int first_index(const char *s, char c) {
-    // TODO: 用下标 i 从 0 遍历，遇到 *s == c 就返回 i；走到 \0 还没找到返回 -1
+    // TODO: 用下标 i 从 0 遍历，遇到 *s == c 就返回 i；
+    // 走到 \0 还没找到返回 -1
     // END OF TODO
+    for(int i=0;s[i]!='\0';i++){
+        if(s[i]==c){
+            return i;
+        }
+    }
+    return -1;
 }
 
 int main(void) {
